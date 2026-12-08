@@ -12,6 +12,8 @@ NEURIPS = "https://proceedings.neurips.cc/paper_files/paper/2025/hash/be36e50757
 MSTTA = "https://doi.org/10.1109/TCSVT.2026.3676383"
 FROZEN_SPACE = "https://doi.org/10.1109/TCSVT.2026.3716498"
 RADA = "https://aclanthology.org/2026.findings-emnlp.192/"
+FIRE = "https://arxiv.org/abs/2612.04957"
+CSA = "https://arxiv.org/abs/2612.04958"
 FIRST_AUTHOR_PAPERS = [
     ("CVPR", "2026", "conference", "Learning Like Humans: Analogical Concept Learning for Generalized Category Discovery",
      "Jizhou Han, Chenhao Ding, Yuhang He, Qiang Wang, Shaokun Wang, SongLin Dong, Yihong Gong", "analogical", CVPR),
@@ -26,7 +28,13 @@ FIRST_AUTHOR_PAPERS = [
     ("IEEE Sensors Journal", "2023", "journal", "Extrinsic Calibration of a Binocular Camera and LiDAR Based on Neural Networks",
      "Jizhou Han, Zhenhai Zhang, Zhoubo Wang, Jingyu Li, Xiaodong Guo, Xiao Kang", "calibration", "https://doi.org/10.1109/JSEN.2023.3325329"),
 ]
+CORRESPONDING_AUTHOR_PAPERS = [
+    ("AAAI", "2027", "conference", "FIRE: Fisher-Inspired Representation Enhancement for Vision-Language Model Adaptation",
+     "Chenhao Ding, Xin Jin, Jizhou Han, SongLin Dong, Qiang Wang, Lixin Xiu, Yihong Gong", "fire", FIRE),
+]
 COLLABORATIVE_PAPERS = [
+    ("AAAI", "2027", "conference", "CSA: Training-Free Test-Time Adaptation via Correlation Space Transformation",
+     "Chenhao Ding, Jizhou Han, Xin Jin, SongLin Dong, Qiang Wang, Jianchao Zhao, Jiashuo Li, Lixin Xiu", "csa", CSA),
     ("Findings of EMNLP", "2026", "conference", "Sustaining Cross-Modal Dependency for Generalizable Vision-Language Model Tuning",
      "Chenhao Ding, Jizhou Han, SongLin Dong, Xinyuan Gao, Qiang Wang, Lixin Xiu, Wei Ke, Yihong Gong, Hideki Nakayama", "rada", RADA),
     ("IEEE TCSVT", "2026", "journal", "Reorienting the Frozen Space: Training-Free Test-Time Adaptation by Geometric Transformation",
@@ -61,6 +69,8 @@ def render(chinese):
         "calibration": tr("Stereo images of a checkerboard calibration target, from the author’s presentation", "作者报告中的双目相机棋盘格标定图像"),
         "rada": tr("RADA retrieves multimodal memories to generate adaptive tokens for frozen CLIP encoders", "RADA 从多模态记忆库检索信息，为冻结的 CLIP 编码器生成自适应词元"),
         "frozen-space": tr("A dynamic sample cache and a change of basis for CLIP test-time adaptation", "用于 CLIP 测试时自适应的动态样本缓存和基变换"),
+        "fire": tr("Frozen multimodal memory construction and hierarchical retrieval in FIRE", "FIRE 的冻结多模态记忆构建与层次检索"),
+        "csa": tr("CSA aligns visual and textual subspaces and combines predictions through adaptive gating", "CSA 对齐视觉与文本子空间，并通过自适应门控融合预测"),
     }
 
     def paper_row(paper):
@@ -69,7 +79,7 @@ def render(chinese):
         caption = figure_descriptions.get(figure, title)
         preview = f'<div class="paper-figure"><a class="thumb" href="{url}" aria-label="{escape(title)}"><img src="assets/{figure}.webp" loading="lazy" alt="{escape(caption)}"></a></div>' if figure else ""
         byline = authors.replace("Jizhou Han", "<strong>Jizhou Han</strong>")
-        paper_label = "arXiv" if url == GOAL else tr("Paper", "论文")
+        paper_label = "arXiv" if url.startswith("https://arxiv.org/abs/") else tr("Paper", "论文")
         actions = link(url, paper_label + icon("arrow"))
         return f'<li class="paper" data-kind="{kind}">{preview}<div class="paper-info"><div class="meta"><span>{venue} {year}</span>{badge}</div><h4 lang="en">{link(url, title)}</h4><p class="authors" lang="en">{byline}</p><div class="paper-links">{actions}</div></div></li>'
 
@@ -133,6 +143,7 @@ def render(chinese):
 <div class="pub-tools"><div class="filters" role="group" aria-label="{tr("Filter by publication type","按论文类型筛选")}">{filters}</div>
 {link(SCHOLAR,tr("Full list on Google Scholar","完整列表 · Google Scholar")+icon("arrow"),"full-list")}</div>
 {paper_group(tr("First-author papers","第一作者论文"), FIRST_AUTHOR_PAPERS, "first-author")}
+{paper_group(tr("Corresponding-author papers","通讯作者论文"), CORRESPONDING_AUTHOR_PAPERS, "corresponding-author")}
 {paper_group(tr("Selected second-author papers","第二作者代表论文"), COLLABORATIVE_PAPERS, "collaborative")}</section>
 <aside><section class="updates" id="news"><h2>{tr("Recent news","学术动态")}</h2><ol class="timeline">{news_html}</ol></section>
 <section class="topics"><h2>{tr("Research interests","研究方向")}</h2><ul><li>{tr("Generalized category discovery","广义类别发现")}</li><li>{tr("Continual learning","持续学习")}</li><li>{tr("Analogical reasoning","类比推理")}</li><li>{tr("Test-time adaptation","测试时自适应")}</li></ul></section></aside></div>
